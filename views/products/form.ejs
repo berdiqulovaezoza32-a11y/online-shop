@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+<h2><%= product.id ? 'Mahsulotni tahrirlash' : 'Yangi mahsulot' %></h2>
+<% errors.forEach(e => { %><p class="error"><%= e %></p><% }) %>
+<form method="post" action="<%= action %>" class="form">
+  <label>Nomi <input name="name" value="<%= product.name || '' %>" required></label>
+  <label>Toifa <input name="category" value="<%= product.category || '' %>"></label>
+  <label>Narx (so‘m) <input name="price" type="number" step="0.01" value="<%= product.price || '' %>" required></label>
+  <label>Ombordagi qoldiq <input name="stock" type="number" value="<%= product.stock ?? 0 %>" required></label>
+  <button>Saqlash</button> <a href="/products">Bekor qilish</a>
+</form>
+<%- include('../partials/footer') %>

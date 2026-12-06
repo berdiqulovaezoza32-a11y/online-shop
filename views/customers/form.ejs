@@ -1,0 +1,10 @@
+<%- include('../partials/header') %>
+<h2><%= customer.id ? 'Mijozni tahrirlash' : 'Yangi mijoz' %></h2>
+<% errors.forEach(e => { %><p class="error"><%= e %></p><% }) %>
+<form method="post" action="<%= action %>" class="form">
+  <label>F.I.Sh. <input name="full_name" value="<%= customer.full_name || '' %>" required></label>
+  <label>Email <input name="email" type="email" value="<%= customer.email || '' %>" required></label>
+  <label>Telefon <input name="phone" value="<%= customer.phone || '' %>"></label>
+  <button>Saqlash</button> <a href="/customers">Bekor qilish</a>
+</form>
+<%- include('../partials/footer') %>

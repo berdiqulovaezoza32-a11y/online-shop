@@ -1,0 +1,39 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD}
+      MYSQL_DATABASE: shop
+    volumes:
+      - dbdata:/var/lib/mysql
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/schema.sql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p${DB_PASSWORD}"]
+      interval: 10s
+      retries: 10
+
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: ${DB_PASSWORD}
+      DB_NAME: shop
+      NOTIFY_URL: http://notification-service:4000
+      NOTIFY_API_KEY: ${NOTIFY_API_KEY}
+    depends_on:
+      db:
+        condition: service_healthy
+
+  notification-service:
+    build: ./notification-service
+    ports:
+      - "4000:4000"
+    environment:
+      PORT: 4000
+      API_KEY: ${NOTIFY_API_KEY}
+
+volumes:
+  dbdata:

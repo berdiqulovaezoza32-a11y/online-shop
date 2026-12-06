@@ -1,0 +1,24 @@
+<!-- views/products/list.ejs -->
+<%- include('../partials/header') %>
+<h2>Mahsulotlar katalogi</h2>
+<form method="get" action="/products" class="search">
+  <input name="q" value="<%= q %>" placeholder="Nomi yoki toifa bo‘yicha qidirish">
+  <button>Qidirish</button>
+  <a class="btn" href="/products/new">+ Yangi mahsulot</a>
+</form>
+<table>
+  <tr><th>ID</th><th>Nomi</th><th>Toifa</th><th>Narx</th><th>Qoldiq</th><th>Amal</th></tr>
+  <% products.forEach(p => { %>
+  <tr>
+    <td><%= p.id %></td><td><%= p.name %></td><td><%= p.category %></td>
+    <td><%= Number(p.price).toLocaleString('ru-RU') %></td><td><%= p.stock %></td>
+    <td>
+      <a href="/products/<%= p.id %>/edit">Tahrirlash</a>
+      <form method="post" action="/products/<%= p.id %>/delete" style="display:inline">
+        <button onclick="return confirm('O‘chirilsinmi?')">O‘chirish</button>
+      </form>
+    </td>
+  </tr>
+  <% }) %>
+</table>
+<%- include("../partials/footer") %>

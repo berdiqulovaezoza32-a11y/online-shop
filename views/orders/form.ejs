@@ -1,0 +1,19 @@
+<%- include('../partials/header') %>
+<h2>Yangi buyurtma (savatcha)</h2>
+<form method="post" action="/orders" class="form">
+  <label>Mijoz
+    <select name="customer_id" required>
+      <% customers.forEach(c => { %><option value="<%= c.id %>"><%= c.full_name %></option><% }) %>
+    </select>
+  </label>
+  <label>Mahsulot
+    <select name="product_id" required>
+      <% products.forEach(p => { %>
+        <option value="<%= p.id %>"><%= p.name %> — <%= Number(p.price).toLocaleString('ru-RU') %> so‘m (qoldiq: <%= p.stock %>)</option>
+      <% }) %>
+    </select>
+  </label>
+  <label>Miqdor <input name="quantity" type="number" min="1" value="1" required></label>
+  <button>Buyurtma berish</button> <a href="/orders">Bekor qilish</a>
+</form>
+<%- include('../partials/footer') %>

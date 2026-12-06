@@ -1,0 +1,22 @@
+<%- include('../partials/header') %>
+<h2>Mijozlar</h2>
+<form method="get" action="/customers" class="search">
+  <input name="q" value="<%= q %>" placeholder="Ism yoki email bo‘yicha qidirish">
+  <button>Qidirish</button>
+  <a class="btn" href="/customers/new">+ Yangi mijoz</a>
+</form>
+<table>
+  <tr><th>ID</th><th>F.I.Sh.</th><th>Email</th><th>Telefon</th><th>Amal</th></tr>
+  <% customers.forEach(c => { %>
+  <tr>
+    <td><%= c.id %></td><td><%= c.full_name %></td><td><%= c.email %></td><td><%= c.phone %></td>
+    <td>
+      <a href="/customers/<%= c.id %>/edit">Tahrirlash</a>
+      <form method="post" action="/customers/<%= c.id %>/delete" style="display:inline">
+        <button onclick="return confirm('O‘chirilsinmi?')">O‘chirish</button>
+      </form>
+    </td>
+  </tr>
+  <% }) %>
+</table>
+<%- include('../partials/footer') %>
