@@ -21,6 +21,7 @@ services:
       DB_USER: root
       DB_PASSWORD: ${DB_PASSWORD}
       DB_NAME: shop
+      DB_ALLOW_PUBLIC_KEY: "true"
       NOTIFY_URL: http://notification-service:4000
       NOTIFY_API_KEY: ${NOTIFY_API_KEY}
     depends_on:

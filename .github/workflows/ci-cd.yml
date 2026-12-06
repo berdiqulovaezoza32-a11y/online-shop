@@ -48,8 +48,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: npm install -g @railway/cli
-      - run: railway up --service online-shop --detach
-        env:
-          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      - name: Railway avtomatik deploy tugashini kutish
+        run: sleep 90
+      - name: Ilova ishlayotganini tekshirish (smoke test)
+        run: curl --fail --silent --show-error --retry 10 --retry-delay 15 --retry-all-errors "https://${{ vars.APP_URL }}/health"
